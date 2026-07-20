@@ -26,8 +26,8 @@ export function IsEmail(
       name: IS_EMAIL,
       constraints: [options],
       validator: {
-        validate: (value, args): boolean => isEmail(value, args?.constraints[0]),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be an email', validationOptions),
+        validate: (value, args): boolean => { throw new Error("STUB"); },
+        defaultMessage: buildMessage(eachPrefix => { throw new Error("STUB"); }, validationOptions),
       },
     },
     validationOptions

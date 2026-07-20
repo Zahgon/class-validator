@@ -9,7 +9,7 @@ export const IS_JWT = 'isJwt';
  * If given value is not a string, then it returns false.
  */
 export function isJWT(value: unknown): boolean {
-  return typeof value === 'string' && isJwtValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isJWT(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsJWT(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_JWT,
-      validator: {
-        validate: (value, args): boolean => isJWT(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a jwt string', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

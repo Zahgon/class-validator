@@ -42,6 +42,6 @@ export class ConstraintMetadata {
    * Instance of the target custom validation class which performs validation.
    */
   get instance(): ValidatorConstraintInterface {
-    return getFromContainer<ValidatorConstraintInterface>(this.target);
+      throw new Error("STUB");
   }
 }

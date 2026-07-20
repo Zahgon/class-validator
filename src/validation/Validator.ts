@@ -50,8 +50,7 @@ export class Validator {
     objectOrValidationOptions: object | ValidationOptions,
     maybeValidatorOptions?: ValidatorOptions
   ): Promise<void> {
-    const errors = await this.coreValidate(objectOrSchemaName, objectOrValidationOptions, maybeValidatorOptions);
-    if (errors.length) return Promise.reject(errors);
+      throw new Error("STUB");
   }
 
   /**
@@ -73,16 +72,7 @@ export class Validator {
     objectOrValidationOptions: object | ValidationOptions,
     maybeValidatorOptions?: ValidatorOptions
   ): ValidationError[] {
-    const object = typeof objectOrSchemaName === 'string' ? (objectOrValidationOptions as object) : objectOrSchemaName;
-    const options =
-      typeof objectOrSchemaName === 'string' ? maybeValidatorOptions : (objectOrValidationOptions as ValidationOptions);
-    const schema = typeof objectOrSchemaName === 'string' ? objectOrSchemaName : undefined;
-
-    const executor = new ValidationExecutor(this, options);
-    executor.ignoreAsyncValidations = true;
-    const validationErrors: ValidationError[] = [];
-    executor.execute(object, schema, validationErrors);
-    return executor.stripEmptyErrors(validationErrors);
+      throw new Error("STUB");
   }
 
   // -------------------------------------------------------------------------
@@ -107,7 +97,7 @@ export class Validator {
     executor.execute(object, schema, validationErrors);
 
     return Promise.all(executor.awaitingPromises).then(() => {
-      return executor.stripEmptyErrors(validationErrors);
+        throw new Error("STUB");
     });
   }
 }

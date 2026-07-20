@@ -9,7 +9,7 @@ export const IS_ISIN = 'isIsin';
  * If given value is not a string, then it returns false.
  */
 export function isISIN(value: unknown): boolean {
-  return typeof value === 'string' && isIsinValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,17 +17,5 @@ export function isISIN(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsISIN(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_ISIN,
-      validator: {
-        validate: (value, args): boolean => isISIN(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be an ISIN (stock/security identifier)',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

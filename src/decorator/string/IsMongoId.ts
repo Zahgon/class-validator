@@ -9,7 +9,7 @@ export const IS_MONGO_ID = 'isMongoId';
  * If given value is not a string, then it returns false.
  */
 export function isMongoId(value: unknown): boolean {
-  return typeof value === 'string' && isMongoIdValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isMongoId(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsMongoId(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_MONGO_ID,
-      validator: {
-        validate: (value, args): boolean => isMongoId(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a mongodb id', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

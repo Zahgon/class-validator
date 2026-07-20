@@ -10,7 +10,7 @@ export const IS_HSL = 'isHSL';
  * If given value is not a string, then it returns false.
  */
 export function isHSL(value: unknown): boolean {
-  return typeof value === 'string' && isHSLValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -19,14 +19,5 @@ export function isHSL(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsHSL(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_HSL,
-      validator: {
-        validate: (value, args): boolean => isHSL(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a HSL color', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

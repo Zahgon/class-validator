@@ -17,7 +17,7 @@ export type IsStrongPasswordOptions = Pick<
  * If given value is not a string, then it returns false.
  */
 export function isStrongPassword(value: unknown, options?: IsStrongPasswordOptions): boolean {
-  return typeof value === 'string' && validator.isStrongPassword(value, options);
+    throw new Error("STUB");
 }
 
 /**
@@ -28,15 +28,5 @@ export function IsStrongPassword(
   options?: IsStrongPasswordOptions,
   validationOptions?: ValidationOptions
 ): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_STRONG_PASSWORD,
-      constraints: [options],
-      validator: {
-        validate: (value, args): boolean => isStrongPassword(value, args.constraints[0]),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property is not strong enough', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

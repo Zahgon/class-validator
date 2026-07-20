@@ -9,7 +9,7 @@ export const IS_IBAN = 'isIBAN';
  * If given value is not a string, then it returns false.
  */
 export function isIBAN(value: unknown, options?: IsIBANOptions): boolean {
-  return typeof value === 'string' && isIBANValidator(value, options);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isIBAN(value: unknown, options?: IsIBANOptions): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsIBAN(options?: IsIBANOptions, validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_IBAN,
-      validator: {
-        validate: (value, args): boolean => isIBAN(value, options),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be an IBAN', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

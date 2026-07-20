@@ -81,18 +81,7 @@ export function validateOrReject(
   objectOrValidationOptions?: object | ValidatorOptions,
   maybeValidatorOptions?: ValidatorOptions
 ): Promise<void> {
-  if (typeof schemaNameOrObject === 'string') {
-    return getFromContainer(Validator).validateOrReject(
-      schemaNameOrObject,
-      objectOrValidationOptions as object,
-      maybeValidatorOptions
-    );
-  } else {
-    return getFromContainer(Validator).validateOrReject(
-      schemaNameOrObject,
-      objectOrValidationOptions as ValidatorOptions
-    );
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -123,15 +112,7 @@ export function validateSync(
   objectOrValidationOptions?: object | ValidatorOptions,
   maybeValidatorOptions?: ValidatorOptions
 ): ValidationError[] {
-  if (typeof schemaNameOrObject === 'string') {
-    return getFromContainer(Validator).validateSync(
-      schemaNameOrObject,
-      objectOrValidationOptions as object,
-      maybeValidatorOptions
-    );
-  } else {
-    return getFromContainer(Validator).validateSync(schemaNameOrObject, objectOrValidationOptions as ValidatorOptions);
-  }
+    throw new Error("STUB");
 }
 
 /**

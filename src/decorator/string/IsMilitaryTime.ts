@@ -9,8 +9,7 @@ export const IS_MILITARY_TIME = 'isMilitaryTime';
  * If the given value does not match the pattern HH:MM, then it returns false.
  */
 export function isMilitaryTime(value: unknown): boolean {
-  const militaryTimeRegex = /^([01]\d|2[0-3]):?([0-5]\d)$/;
-  return typeof value === 'string' && matchesValidator(value, militaryTimeRegex);
+    throw new Error("STUB");
 }
 
 /**
@@ -18,17 +17,5 @@ export function isMilitaryTime(value: unknown): boolean {
  * If the given value does not match the pattern HH:MM, then it returns false.
  */
 export function IsMilitaryTime(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_MILITARY_TIME,
-      validator: {
-        validate: (value, args): boolean => isMilitaryTime(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be a valid representation of military time in the format HH:MM',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

@@ -9,7 +9,7 @@ export const IS_HALF_WIDTH = 'isHalfWidth';
  * If given value is not a string, then it returns false.
  */
 export function isHalfWidth(value: unknown): boolean {
-  return typeof value === 'string' && isHalfWidthValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,17 +17,5 @@ export function isHalfWidth(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsHalfWidth(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_HALF_WIDTH,
-      validator: {
-        validate: (value, args): boolean => isHalfWidth(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must contain a half-width characters',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

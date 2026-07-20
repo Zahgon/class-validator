@@ -9,7 +9,7 @@ export const IS_UPPERCASE = 'isUppercase';
  * If given value is not a string, then it returns false.
  */
 export function isUppercase(value: unknown): boolean {
-  return typeof value === 'string' && isUppercaseValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isUppercase(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsUppercase(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_UPPERCASE,
-      validator: {
-        validate: (value, args): boolean => isUppercase(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be uppercase', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

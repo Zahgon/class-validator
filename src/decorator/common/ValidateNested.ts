@@ -13,12 +13,6 @@ export function ValidateNested(validationOptions?: ValidationOptions): PropertyD
   opts.message = opts.message || eachPrefix + 'nested property $property must be either object or array';
 
   return function (object: object, propertyName: string): void {
-    const args: ValidationMetadataArgs = {
-      type: ValidationTypes.NESTED_VALIDATION,
-      target: object.constructor,
-      propertyName: propertyName,
-      validationOptions: opts,
-    };
-    getMetadataStorage().addValidationMetadata(new ValidationMetadata(args));
+      throw new Error("STUB");
   };
 }

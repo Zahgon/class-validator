@@ -9,7 +9,7 @@ export const IS_SURROGATE_PAIR = 'isSurrogatePair';
  * If given value is not a string, then it returns false.
  */
 export function isSurrogatePair(value: unknown): boolean {
-  return typeof value === 'string' && isSurrogatePairValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,17 +17,5 @@ export function isSurrogatePair(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsSurrogatePair(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_SURROGATE_PAIR,
-      validator: {
-        validate: (value, args): boolean => isSurrogatePair(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must contain any surrogate pairs chars',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

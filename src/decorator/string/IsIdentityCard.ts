@@ -12,7 +12,7 @@ export const IS_IDENTITY_CARD = 'isIdentityCard';
  * If given value is not a string, then it returns false.
  */
 export function isIdentityCard(value: unknown, locale: ValidatorJS.IdentityCardLocale): boolean {
-  return typeof value === 'string' && isIdentityCardValidator(value, locale);
+    throw new Error("STUB");
 }
 
 /**
@@ -25,18 +25,5 @@ export function IsIdentityCard(
   locale?: ValidatorJS.IdentityCardLocale,
   validationOptions?: ValidationOptions
 ): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_IDENTITY_CARD,
-      constraints: [locale],
-      validator: {
-        validate: (value, args): boolean => isIdentityCard(value, args?.constraints[0]),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be a identity card number',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

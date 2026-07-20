@@ -20,7 +20,7 @@ export interface UseContainerOptions {
 const defaultContainer: { get<T>(someClass: { new (...args: any[]): T } | Function): T } = new (class {
   private instances: { type: Function; object: any }[] = [];
   get<T>(someClass: { new (...args: any[]): T }): T {
-    let instance = this.instances.find(instance => instance.type === someClass);
+    let instance = this.instances.find(instance => { throw new Error("STUB"); });
     if (!instance) {
       instance = { type: someClass, object: new someClass() };
       this.instances.push(instance);
@@ -37,8 +37,7 @@ let userContainerOptions: UseContainerOptions;
  * Sets container to be used by this library.
  */
 export function useContainer(iocContainer: { get(someClass: any): any }, options?: UseContainerOptions): void {
-  userContainer = iocContainer;
-  userContainerOptions = options;
+    throw new Error("STUB");
 }
 
 /**

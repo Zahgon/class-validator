@@ -18,7 +18,7 @@ export class ValidationTypes {
       type !== 'isValid' &&
       type !== 'getMessage' &&
       Object.keys(this)
-        .map(key => (this as any)[key])
+        .map(key => { throw new Error("STUB"); })
         .indexOf(type) !== -1
     );
   }

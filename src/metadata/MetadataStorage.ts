@@ -16,7 +16,7 @@ export class MetadataStorage {
   private constraintMetadatas: Map<any, ConstraintMetadata[]> = new Map();
 
   get hasValidationMetaData(): boolean {
-    return !!this.validationMetadatas.size;
+      throw new Error("STUB");
   }
 
   // -------------------------------------------------------------------------
@@ -27,34 +27,21 @@ export class MetadataStorage {
    * Adds a new validation metadata.
    */
   addValidationSchema(schema: ValidationSchema): void {
-    const validationMetadatas = new ValidationSchemaToMetadataTransformer().transform(schema);
-    validationMetadatas.forEach(validationMetadata => this.addValidationMetadata(validationMetadata));
+      throw new Error("STUB");
   }
 
   /**
    * Adds a new validation metadata.
    */
   addValidationMetadata(metadata: ValidationMetadata): void {
-    const existingMetadata = this.validationMetadatas.get(metadata.target);
-
-    if (existingMetadata) {
-      existingMetadata.push(metadata);
-    } else {
-      this.validationMetadatas.set(metadata.target, [metadata]);
-    }
+      throw new Error("STUB");
   }
 
   /**
    * Adds a new constraint metadata.
    */
   addConstraintMetadata(metadata: ConstraintMetadata): void {
-    const existingMetadata = this.constraintMetadatas.get(metadata.target);
-
-    if (existingMetadata) {
-      existingMetadata.push(metadata);
-    } else {
-      this.constraintMetadatas.set(metadata.target, [metadata]);
-    }
+      throw new Error("STUB");
   }
 
   /**
@@ -63,8 +50,7 @@ export class MetadataStorage {
   groupByPropertyName(metadata: ValidationMetadata[]): { [propertyName: string]: ValidationMetadata[] } {
     const grouped: { [propertyName: string]: ValidationMetadata[] } = {};
     metadata.forEach(metadata => {
-      if (!grouped[metadata.propertyName]) grouped[metadata.propertyName] = [];
-      grouped[metadata.propertyName].push(metadata);
+        throw new Error("STUB");
     });
     return grouped;
   }
@@ -105,13 +91,7 @@ export class MetadataStorage {
     // get directly related to a target metadatas
     const filteredForOriginalMetadatasSearch = this.validationMetadatas.get(targetConstructor) || [];
     const originalMetadatas = filteredForOriginalMetadatasSearch.filter(metadata => {
-      if (metadata.target !== targetConstructor && metadata.target !== targetSchema) return false;
-      if (includeMetadataBecauseOfAlwaysOption(metadata)) return true;
-      if (excludeMetadataBecauseOfStrictGroupsOption(metadata)) return false;
-      if (groups && groups.length > 0)
-        return metadata.groups && !!metadata.groups.find(group => groups.indexOf(group) !== -1);
-
-      return true;
+        throw new Error("STUB");
     });
 
     // get metadatas for inherited classes
@@ -122,27 +102,12 @@ export class MetadataStorage {
       }
     }
     const inheritedMetadatas = filteredForInheritedMetadatasSearch.filter(metadata => {
-      // if target is a string it's means we validate against a schema, and there is no inheritance support for schemas
-      if (typeof metadata.target === 'string') return false;
-      if (metadata.target === targetConstructor) return false;
-      if (metadata.target instanceof Function && !(targetConstructor.prototype instanceof metadata.target))
-        return false;
-      if (includeMetadataBecauseOfAlwaysOption(metadata)) return true;
-      if (excludeMetadataBecauseOfStrictGroupsOption(metadata)) return false;
-      if (groups && groups.length > 0)
-        return metadata.groups && !!metadata.groups.find(group => groups.indexOf(group) !== -1);
-
-      return true;
+        throw new Error("STUB");
     });
 
     // filter out duplicate metadatas, prefer original metadatas instead of inherited metadatas
     const uniqueInheritedMetadatas = inheritedMetadatas.filter(inheritedMetadata => {
-      return !originalMetadatas.find(originalMetadata => {
-        return (
-          originalMetadata.propertyName === inheritedMetadata.propertyName &&
-          originalMetadata.type === inheritedMetadata.type
-        );
-      });
+        throw new Error("STUB");
     });
 
     return originalMetadatas.concat(uniqueInheritedMetadatas);

@@ -13,14 +13,7 @@ export type IsUUIDVersion = ValidatorJS.UUIDVersion | ValidatorJS.UUIDVersion[];
  * Supports single version or array of versions.
  */
 export function isUUID(value: unknown, version?: IsUUIDVersion): boolean {
-  if (typeof value !== 'string') return false;
-  if (Array.isArray(version)) {
-    for (const v of version) {
-      if (isUuidValidator(value, v)) return true;
-    }
-    return false;
-  }
-  return isUuidValidator(value, version);
+    throw new Error("STUB");
 }
 
 /**
@@ -29,15 +22,5 @@ export function isUUID(value: unknown, version?: IsUUIDVersion): boolean {
  * Supports single version or array of versions.
  */
 export function IsUUID(version?: IsUUIDVersion, validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_UUID,
-      constraints: [version],
-      validator: {
-        validate: (value, args): boolean => isUUID(value, args?.constraints[0]),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a UUID', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

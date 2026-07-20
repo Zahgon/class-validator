@@ -20,8 +20,8 @@ export function ArrayNotEmpty(validationOptions?: ValidationOptions): PropertyDe
     {
       name: ARRAY_NOT_EMPTY,
       validator: {
-        validate: (value, args): boolean => arrayNotEmpty(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property should not be empty', validationOptions),
+        validate: (value, args): boolean => { throw new Error("STUB"); },
+        defaultMessage: buildMessage(eachPrefix => { throw new Error("STUB"); }, validationOptions),
       },
     },
     validationOptions

@@ -11,7 +11,7 @@ export const IS_HASH = 'isHash';
  * 'tiger160', 'tiger192', 'crc32', 'crc32b']
  */
 export function isHash(value: unknown, algorithm: ValidatorJS.HashAlgorithm): boolean {
-  return typeof value === 'string' && isHashValidator(value, algorithm);
+    throw new Error("STUB");
 }
 
 /**
@@ -20,18 +20,5 @@ export function isHash(value: unknown, algorithm: ValidatorJS.HashAlgorithm): bo
  * 'tiger160', 'tiger192', 'crc32', 'crc32b']
  */
 export function IsHash(algorithm: string, validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_HASH,
-      constraints: [algorithm],
-      validator: {
-        validate: (value, args): boolean => isHash(value, args?.constraints[0]),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be a hash of type $constraint1',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

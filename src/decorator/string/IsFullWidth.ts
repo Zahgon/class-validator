@@ -9,7 +9,7 @@ export const IS_FULL_WIDTH = 'isFullWidth';
  * If given value is not a string, then it returns false.
  */
 export function isFullWidth(value: unknown): boolean {
-  return typeof value === 'string' && isFullWidthValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,17 +17,5 @@ export function isFullWidth(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsFullWidth(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_FULL_WIDTH,
-      validator: {
-        validate: (value, args): boolean => isFullWidth(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must contain a full-width characters',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

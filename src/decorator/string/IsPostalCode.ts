@@ -10,7 +10,7 @@ export const IS_POSTAL_CODE = 'isPostalCode';
  * If given value is not a string, then it returns false.
  */
 export function isPostalCode(value: unknown, locale: 'any' | ValidatorJS.PostalCodeLocale): boolean {
-  return typeof value === 'string' && isPostalCodeValidator(value, locale);
+    throw new Error("STUB");
 }
 
 /**
@@ -21,15 +21,5 @@ export function IsPostalCode(
   locale?: 'any' | ValidatorJS.PostalCodeLocale,
   validationOptions?: ValidationOptions
 ): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_POSTAL_CODE,
-      constraints: [locale],
-      validator: {
-        validate: (value, args): boolean => isPostalCode(value, args?.constraints[0]),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a postal code', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

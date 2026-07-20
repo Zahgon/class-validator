@@ -9,7 +9,7 @@ export const IS_SEM_VER = 'isSemVer';
  * If given value is not a string, then it returns false.
  */
 export function isSemVer(value: unknown): boolean {
-  return typeof value === 'string' && isSemVerValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,17 +17,5 @@ export function isSemVer(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsSemVer(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_SEM_VER,
-      validator: {
-        validate: (value, args): boolean => isSemVer(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be a Semantic Versioning Specification',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

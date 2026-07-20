@@ -9,7 +9,7 @@ export const IS_LOWERCASE = 'isLowercase';
  * If given value is not a string, then it returns false.
  */
 export function isLowercase(value: unknown): boolean {
-  return typeof value === 'string' && isLowercaseValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,17 +17,5 @@ export function isLowercase(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsLowercase(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_LOWERCASE,
-      validator: {
-        validate: (value, args): boolean => isLowercase(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be a lowercase string',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

@@ -14,14 +14,5 @@ export function isArray<T = any>(value: unknown): value is Array<T> {
  * Checks if a given value is an array
  */
 export function IsArray(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_ARRAY,
-      validator: {
-        validate: (value, args): boolean => isArray(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be an array', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

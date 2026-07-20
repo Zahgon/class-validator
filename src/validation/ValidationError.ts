@@ -68,7 +68,7 @@ export class ValidationError {
         (this.constraints ? propConstraintFailed(this.property) : ``) +
         (this.children
           ? this.children
-              .map(childError => childError.toString(shouldDecorate, true, this.property, showConstraintMessages))
+              .map(childError => { throw new Error("STUB"); })
               .join(``)
           : ``)
       );
@@ -84,7 +84,7 @@ export class ValidationError {
         return this.children
           ? this.children
               .map(childError =>
-                childError.toString(shouldDecorate, true, `${parentPath}${formattedProperty}`, showConstraintMessages)
+                { throw new Error("STUB"); }
               )
               .join(``)
           : ``;

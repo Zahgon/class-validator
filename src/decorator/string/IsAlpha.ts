@@ -10,7 +10,7 @@ export const IS_ALPHA = 'isAlpha';
  * If given value is not a string, then it returns false.
  */
 export function isAlpha(value: unknown, locale?: ValidatorJS.AlphaLocale): boolean {
-  return typeof value === 'string' && isAlphaValidator(value, locale);
+    throw new Error("STUB");
 }
 
 /**
@@ -18,18 +18,5 @@ export function isAlpha(value: unknown, locale?: ValidatorJS.AlphaLocale): boole
  * If given value is not a string, then it returns false.
  */
 export function IsAlpha(locale?: ValidatorJS.AlphaLocale, validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_ALPHA,
-      constraints: [locale],
-      validator: {
-        validate: (value, args): boolean => isAlpha(value, args?.constraints[0]),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must contain only letters (a-zA-Z)',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

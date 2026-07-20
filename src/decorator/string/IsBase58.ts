@@ -9,7 +9,7 @@ export const IS_BASE58 = 'isBase58';
  * If given value is not a string, then it returns false.
  */
 export function isBase58(value: unknown): boolean {
-  return typeof value === 'string' && isBase58Validator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isBase58(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsBase58(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_BASE58,
-      validator: {
-        validate: (value, args): boolean => isBase58(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be base58 encoded', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

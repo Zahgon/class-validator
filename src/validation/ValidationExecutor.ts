@@ -93,26 +93,7 @@ export class ValidationExecutor {
 
     // General validation
     Object.keys(groupedMetadatas).forEach(propertyName => {
-      const value = (object as any)[propertyName];
-      const definedMetadatas = groupedMetadatas[propertyName].filter(
-        metadata => metadata.type === ValidationTypes.IS_DEFINED
-      );
-      const metadatas = groupedMetadatas[propertyName].filter(
-        metadata => metadata.type !== ValidationTypes.IS_DEFINED && metadata.type !== ValidationTypes.WHITELIST
-      );
-
-      if (
-        value instanceof Promise &&
-        metadatas.find(metadata => metadata.type === ValidationTypes.PROMISE_VALIDATION)
-      ) {
-        this.awaitingPromises.push(
-          value.then(resolvedValue => {
-            this.performValidations(object, resolvedValue, propertyName, definedMetadatas, metadatas, validationErrors);
-          })
-        );
-      } else {
-        this.performValidations(object, value, propertyName, definedMetadatas, metadatas, validationErrors);
-      }
+        throw new Error("STUB");
     });
   }
 
@@ -124,42 +105,25 @@ export class ValidationExecutor {
     const notAllowedProperties: string[] = [];
 
     Object.keys(object).forEach(propertyName => {
-      // does this property have no metadata?
-      if (!groupedMetadatas[propertyName] || groupedMetadatas[propertyName].length === 0)
-        notAllowedProperties.push(propertyName);
+        throw new Error("STUB");
     });
 
     if (notAllowedProperties.length > 0) {
       if (this.validatorOptions && this.validatorOptions.forbidNonWhitelisted) {
         // throw errors
         notAllowedProperties.forEach(property => {
-          const validationError: ValidationError = this.generateValidationError(object, object[property], property);
-          validationError.constraints = { [ValidationTypes.WHITELIST]: `property ${property} should not exist` };
-          validationError.children = undefined;
-          validationErrors.push(validationError);
+            throw new Error("STUB");
         });
       } else {
         // strip non allowed properties
-        notAllowedProperties.forEach(property => delete object[property]);
+        notAllowedProperties.forEach(property => { throw new Error("STUB"); });
       }
     }
   }
 
   stripEmptyErrors(errors: ValidationError[]): ValidationError[] {
     return errors.filter(error => {
-      if (error.children) {
-        error.children = this.stripEmptyErrors(error.children);
-      }
-
-      if (Object.keys(error.constraints).length === 0) {
-        if (error.children.length === 0) {
-          return false;
-        } else {
-          delete error.constraints;
-        }
-      }
-
-      return true;
+        throw new Error("STUB");
     });
   }
 
@@ -175,10 +139,10 @@ export class ValidationExecutor {
     metadatas: ValidationMetadata[],
     validationErrors: ValidationError[]
   ): void {
-    const customValidationMetadatas = metadatas.filter(metadata => metadata.type === ValidationTypes.CUSTOM_VALIDATION);
-    const nestedValidationMetadatas = metadatas.filter(metadata => metadata.type === ValidationTypes.NESTED_VALIDATION);
+    const customValidationMetadatas = metadatas.filter(metadata => { throw new Error("STUB"); });
+    const nestedValidationMetadatas = metadatas.filter(metadata => { throw new Error("STUB"); });
     const conditionalValidationMetadatas = metadatas.filter(
-      metadata => metadata.type === ValidationTypes.CONDITIONAL_VALIDATION
+      metadata => { throw new Error("STUB"); }
     );
 
     const validationError = this.generateValidationError(object, value, propertyName);
@@ -244,105 +208,13 @@ export class ValidationExecutor {
 
   private conditionalValidations(object: object, value: any, metadatas: ValidationMetadata[]): ValidationMetadata[] {
     return metadatas
-      .map(metadata => metadata.constraints[0](object, value))
-      .reduce((resultA, resultB) => resultA && resultB, true);
+      .map(metadata => { throw new Error("STUB"); })
+      .reduce((resultA, resultB) => { throw new Error("STUB"); }, true);
   }
 
   private customValidations(object: object, value: any, metadatas: ValidationMetadata[], error: ValidationError): void {
     metadatas.forEach(metadata => {
-      const getValidationArguments = () => {
-        const validationArguments: ValidationArguments = {
-          targetName: object.constructor ? (object.constructor as any).name : undefined,
-          property: metadata.propertyName,
-          object: object,
-          value: value,
-          constraints: metadata.constraints,
-        };
-        return validationArguments;
-      };
-      if (metadata.validateIf) {
-        const shouldValidate = metadata.validateIf(object, value);
-        if (!shouldValidate) return;
-      }
-      this.metadataStorage.getTargetValidatorConstraints(metadata.constraintCls).forEach(customConstraintMetadata => {
-        if (customConstraintMetadata.async && this.ignoreAsyncValidations) return;
-        if (
-          this.validatorOptions &&
-          this.validatorOptions.stopAtFirstError &&
-          Object.keys(error.constraints || {}).length > 0
-        )
-          return;
-
-        const validationArguments = getValidationArguments();
-
-        if (!metadata.each || !(Array.isArray(value) || value instanceof Set || value instanceof Map)) {
-          const validatedValue = customConstraintMetadata.instance.validate(value, validationArguments);
-          if (isPromise(validatedValue)) {
-            const promise = validatedValue.then(isValid => {
-              if (!isValid) {
-                const [type, message] = this.createValidationError(object, value, metadata, customConstraintMetadata);
-                error.constraints[type] = message;
-                if (metadata.context) {
-                  if (!error.contexts) {
-                    error.contexts = {};
-                  }
-                  error.contexts[type] = Object.assign(error.contexts[type] || {}, metadata.context);
-                }
-              }
-            });
-            this.awaitingPromises.push(promise);
-          } else {
-            if (!validatedValue) {
-              const [type, message] = this.createValidationError(object, value, metadata, customConstraintMetadata);
-              error.constraints[type] = message;
-            }
-          }
-
-          return;
-        }
-
-        // convert set and map into array
-        const arrayValue = convertToArray(value);
-        // Validation needs to be applied to each array item
-        const validatedSubValues = arrayValue.map((subValue: any) =>
-          customConstraintMetadata.instance.validate(subValue, validationArguments)
-        );
-        const validationIsAsync = validatedSubValues.some((validatedSubValue: boolean | Promise<boolean>) =>
-          isPromise(validatedSubValue)
-        );
-
-        if (validationIsAsync) {
-          // Wrap plain values (if any) in promises, so that all are async
-          const asyncValidatedSubValues = validatedSubValues.map((validatedSubValue: boolean | Promise<boolean>) =>
-            isPromise(validatedSubValue) ? validatedSubValue : Promise.resolve(validatedSubValue)
-          );
-          const asyncValidationIsFinishedPromise = Promise.all(asyncValidatedSubValues).then(
-            (flatValidatedValues: boolean[]) => {
-              const validationResult = flatValidatedValues.every((isValid: boolean) => isValid);
-              if (!validationResult) {
-                const [type, message] = this.createValidationError(object, value, metadata, customConstraintMetadata);
-                error.constraints[type] = message;
-                if (metadata.context) {
-                  if (!error.contexts) {
-                    error.contexts = {};
-                  }
-                  error.contexts[type] = Object.assign(error.contexts[type] || {}, metadata.context);
-                }
-              }
-            }
-          );
-
-          this.awaitingPromises.push(asyncValidationIsFinishedPromise);
-
-          return;
-        }
-
-        const validationResult = validatedSubValues.every((isValid: boolean) => isValid);
-        if (!validationResult) {
-          const [type, message] = this.createValidationError(object, value, metadata, customConstraintMetadata);
-          error.constraints[type] = message;
-        }
-      });
+        throw new Error("STUB");
     });
   }
 
@@ -352,51 +224,13 @@ export class ValidationExecutor {
     }
 
     metadatas.forEach(metadata => {
-      if (metadata.type !== ValidationTypes.NESTED_VALIDATION && metadata.type !== ValidationTypes.PROMISE_VALIDATION) {
-        return;
-      } else if (
-        this.validatorOptions &&
-        this.validatorOptions.stopAtFirstError &&
-        Object.keys(error.constraints || {}).length > 0
-      ) {
-        return;
-      }
-
-      if (Array.isArray(value) || value instanceof Set || value instanceof Map) {
-        // Treats Set as an array - as index of Set value is value itself and it is common case to have Object as value
-        const arrayLikeValue = value instanceof Set ? Array.from(value) : value;
-        arrayLikeValue.forEach((subValue: any, index: any) => {
-          this.performValidations(value, subValue, index.toString(), [], metadatas, error.children);
-        });
-      } else if (value instanceof Object) {
-        const targetSchema = typeof metadata.target === 'string' ? metadata.target : metadata.target.name;
-        this.execute(value, targetSchema, error.children);
-      } else {
-        const [type, message] = this.createValidationError(metadata.target as object, value, metadata);
-        error.constraints[type] = message;
-      }
+        throw new Error("STUB");
     });
   }
 
   private mapContexts(object: object, value: any, metadatas: ValidationMetadata[], error: ValidationError): void {
     return metadatas.forEach(metadata => {
-      if (metadata.context) {
-        let customConstraint;
-        if (metadata.type === ValidationTypes.CUSTOM_VALIDATION) {
-          const customConstraints = this.metadataStorage.getTargetValidatorConstraints(metadata.constraintCls);
-          customConstraint = customConstraints[0];
-        }
-
-        const type = this.getConstraintType(metadata, customConstraint);
-
-        if (error.constraints[type]) {
-          if (!error.contexts) {
-            error.contexts = {};
-          }
-
-          error.contexts[type] = Object.assign(error.contexts[type] || {}, metadata.context);
-        }
-      }
+        throw new Error("STUB");
     });
   }
 

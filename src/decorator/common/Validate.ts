@@ -10,16 +10,7 @@ import { ConstraintMetadata } from '../../metadata/ConstraintMetadata';
  */
 export function ValidatorConstraint(options?: { name?: string; async?: boolean }) {
   return function (target: Function): void {
-    const isAsync = options && options.async;
-    let name = options && options.name ? options.name : '';
-    if (!name) {
-      name = (target as any).name;
-      if (!name)
-        // generate name if it was not given
-        name = name.replace(/\.?([A-Z]+)/g, (x, y) => '_' + (y as string).toLowerCase()).replace(/^_/, '');
-    }
-    const metadata = new ConstraintMetadata(target, name, isAsync);
-    getMetadataStorage().addConstraintMetadata(metadata);
+      throw new Error("STUB");
   };
 }
 
@@ -39,16 +30,6 @@ export function Validate(
   maybeValidationOptions?: ValidationOptions
 ): PropertyDecorator {
   return function (object: object, propertyName: string): void {
-    const args: ValidationMetadataArgs = {
-      type: ValidationTypes.CUSTOM_VALIDATION,
-      target: object.constructor,
-      propertyName: propertyName,
-      constraintCls: constraintClass,
-      constraints: Array.isArray(constraintsOrValidationOptions) ? constraintsOrValidationOptions : undefined,
-      validationOptions: !Array.isArray(constraintsOrValidationOptions)
-        ? constraintsOrValidationOptions
-        : maybeValidationOptions,
-    };
-    getMetadataStorage().addValidationMetadata(new ValidationMetadata(args));
+      throw new Error("STUB");
   };
 }

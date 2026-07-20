@@ -13,7 +13,7 @@ export const IS_TAX_ID = 'isTaxId';
  * lv-LV, mt-MT, nl-NL, pl-PL, pt-BR, pt-PT, ro-RO, sk-SK, sl-SI, sv-SE.
  */
 export function isTaxId(value: unknown, locale?: string): boolean {
-  return typeof value === 'string' && isTaxIDValidator(value, locale || 'en-US');
+    throw new Error("STUB");
 }
 
 /**
@@ -25,18 +25,5 @@ export function isTaxId(value: unknown, locale?: string): boolean {
  * lv-LV, mt-MT, nl-NL, pl-PL, pt-BR, pt-PT, ro-RO, sk-SK, sl-SI, sv-SE.
  */
 export function IsTaxId(locale?: string, validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_TAX_ID,
-      constraints: [locale],
-      validator: {
-        validate: (value, args): boolean => isTaxId(value, args?.constraints[0]),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be a Tax Identification Number',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

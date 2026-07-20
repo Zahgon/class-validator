@@ -9,7 +9,7 @@ export const IS_LOCALE = 'isLocale';
  * If given value is not a string, then it returns false.
  */
 export function isLocale(value: unknown): boolean {
-  return typeof value === 'string' && isLocaleValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isLocale(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsLocale(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_LOCALE,
-      validator: {
-        validate: (value, args): boolean => isLocale(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be locale', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

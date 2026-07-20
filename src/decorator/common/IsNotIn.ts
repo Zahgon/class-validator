@@ -7,25 +7,12 @@ export const IS_NOT_IN = 'isNotIn';
  * Checks if given value not in a array of allowed values.
  */
 export function isNotIn(value: unknown, possibleValues: readonly unknown[]): boolean {
-  return !Array.isArray(possibleValues) || !possibleValues.some(possibleValue => possibleValue === value);
+    throw new Error("STUB");
 }
 
 /**
  * Checks if given value not in a array of allowed values.
  */
 export function IsNotIn(values: readonly any[], validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_NOT_IN,
-      constraints: [values],
-      validator: {
-        validate: (value, args): boolean => isNotIn(value, args?.constraints[0]),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property should not be one of the following values: $constraint1',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

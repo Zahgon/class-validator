@@ -9,7 +9,7 @@ export const IS_CREDIT_CARD = 'isCreditCard';
  * If given value is not a string, then it returns false.
  */
 export function isCreditCard(value: unknown): boolean {
-  return typeof value === 'string' && isCreditCardValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isCreditCard(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsCreditCard(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_CREDIT_CARD,
-      validator: {
-        validate: (value, args): boolean => isCreditCard(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a credit card', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

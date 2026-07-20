@@ -9,7 +9,7 @@ export const IS_PASSPORT_NUMBER = 'isPassportNumber';
  * If given value is not a string, then it returns false.
  */
 export function isPassportNumber(value: unknown, countryCode: string): boolean {
-  return typeof value === 'string' && isPassportNumberValidator(value, countryCode);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,18 +17,5 @@ export function isPassportNumber(value: unknown, countryCode: string): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsPassportNumber(countryCode: string, validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_PASSPORT_NUMBER,
-      constraints: [countryCode],
-      validator: {
-        validate: (value, args): boolean => isPassportNumber(value, args?.constraints[0]),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be valid passport number',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

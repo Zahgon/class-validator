@@ -8,7 +8,7 @@ export const IS_OBJECT = 'isObject';
  * Returns false if the value is not an object.
  */
 export function isObject<T = object>(value: unknown): value is T {
-  return value != null && (typeof value === 'object' || typeof value === 'function') && !Array.isArray(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -16,14 +16,5 @@ export function isObject<T = object>(value: unknown): value is T {
  * Returns false if the value is not an object.
  */
 export function IsObject(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_OBJECT,
-      validator: {
-        validate: (value, args): boolean => isObject(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be an object', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

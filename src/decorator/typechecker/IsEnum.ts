@@ -7,7 +7,7 @@ export const IS_ENUM = 'isEnum';
  * Checks if a given value is the member of the provided enum.
  */
 export function isEnum(value: unknown, entity: any): boolean {
-  const enumValues = Object.keys(entity).map(k => entity[k]);
+  const enumValues = Object.keys(entity).map(k => { throw new Error("STUB"); });
   return enumValues.includes(value);
 }
 
@@ -16,8 +16,8 @@ export function isEnum(value: unknown, entity: any): boolean {
  */
 function validEnumValues(entity: any): string[] {
   return Object.entries(entity)
-    .filter(([key, value]) => isNaN(parseInt(key)))
-    .map(([key, value]) => value as string);
+    .filter(([key, value]) => { throw new Error("STUB"); })
+    .map(([key, value]) => { throw new Error("STUB"); });
 }
 
 /**
@@ -29,9 +29,9 @@ export function IsEnum(entity: object, validationOptions?: ValidationOptions): P
       name: IS_ENUM,
       constraints: [entity, validEnumValues(entity)],
       validator: {
-        validate: (value, args): boolean => isEnum(value, args?.constraints[0]),
+        validate: (value, args): boolean => { throw new Error("STUB"); },
         defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be one of the following values: $constraint2',
+          eachPrefix => { throw new Error("STUB"); },
           validationOptions
         ),
       },

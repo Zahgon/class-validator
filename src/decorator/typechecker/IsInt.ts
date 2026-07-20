@@ -18,9 +18,9 @@ export function IsInt(validationOptions?: ValidationOptions): PropertyDecorator 
     {
       name: IS_INT,
       validator: {
-        validate: (value, args): boolean => isInt(value),
+        validate: (value, args): boolean => { throw new Error("STUB"); },
         defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be an integer number',
+          eachPrefix => { throw new Error("STUB"); },
           validationOptions
         ),
       },

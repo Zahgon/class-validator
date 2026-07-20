@@ -22,7 +22,7 @@ export function isMobilePhone(
   locale?: ValidatorJS.MobilePhoneLocale,
   options?: ValidatorJS.IsMobilePhoneOptions
 ): boolean {
-  return typeof value === 'string' && isMobilePhoneValidator(value, locale, options);
+    throw new Error("STUB");
 }
 
 /**
@@ -42,15 +42,5 @@ export function IsMobilePhone(
   options?: ValidatorJS.IsMobilePhoneOptions,
   validationOptions?: ValidationOptions
 ): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_MOBILE_PHONE,
-      constraints: [locale, options],
-      validator: {
-        validate: (value, args): boolean => isMobilePhone(value, args?.constraints[0], args?.constraints[1]),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a phone number', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

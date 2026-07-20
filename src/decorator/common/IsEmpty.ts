@@ -7,21 +7,12 @@ export const IS_EMPTY = 'isEmpty';
  * Checks if given value is empty (=== '', === null, === undefined).
  */
 export function isEmpty(value: unknown): boolean {
-  return value === '' || value === null || value === undefined;
+    throw new Error("STUB");
 }
 
 /**
  * Checks if given value is empty (=== '', === null, === undefined).
  */
 export function IsEmpty(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_EMPTY,
-      validator: {
-        validate: (value, args): boolean => isEmpty(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be empty', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

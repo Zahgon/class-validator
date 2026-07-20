@@ -8,9 +8,7 @@ export const ARRAY_NOT_CONTAINS = 'arrayNotContains';
  * If null or undefined is given then this function returns false.
  */
 export function arrayNotContains(array: unknown, values: any[]): boolean {
-  if (!Array.isArray(array)) return false;
-
-  return values.every(value => array.indexOf(value) === -1);
+    throw new Error("STUB");
 }
 
 /**
@@ -18,18 +16,5 @@ export function arrayNotContains(array: unknown, values: any[]): boolean {
  * If null or undefined is given then this function returns false.
  */
 export function ArrayNotContains(values: any[], validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: ARRAY_NOT_CONTAINS,
-      constraints: [values],
-      validator: {
-        validate: (value, args): boolean => arrayNotContains(value, args?.constraints[0]),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property should not contain $constraint1 values',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

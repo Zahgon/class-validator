@@ -11,7 +11,7 @@ export const MATCHES = 'matches';
 export function matches(value: string, pattern: RegExp): boolean;
 export function matches(value: string, pattern: string, modifiers: string): boolean;
 export function matches(value: string, pattern: RegExp | string, modifiers?: string): boolean {
-  return typeof value === 'string' && matchesValidator(value, pattern as unknown as any, modifiers);
+    throw new Error("STUB");
 }
 
 /**
@@ -25,25 +25,5 @@ export function Matches(
   modifiersOrAnnotationOptions?: string | ValidationOptions,
   validationOptions?: ValidationOptions
 ): PropertyDecorator {
-  let modifiers: string;
-  if (modifiersOrAnnotationOptions && modifiersOrAnnotationOptions instanceof Object && !validationOptions) {
-    validationOptions = modifiersOrAnnotationOptions;
-  } else {
-    modifiers = modifiersOrAnnotationOptions as string;
-  }
-
-  return ValidateBy(
-    {
-      name: MATCHES,
-      constraints: [pattern, modifiers],
-      validator: {
-        validate: (value, args): boolean => matches(value, args?.constraints[0], args?.constraints[1]),
-        defaultMessage: buildMessage(
-          (eachPrefix, args) => eachPrefix + '$property must match $constraint1 regular expression',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

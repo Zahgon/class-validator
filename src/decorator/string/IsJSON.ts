@@ -9,7 +9,7 @@ export const IS_JSON = 'isJson';
  * If given value is not a string, then it returns false.
  */
 export function isJSON(value: unknown): boolean {
-  return typeof value === 'string' && isJSONValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isJSON(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsJSON(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_JSON,
-      validator: {
-        validate: (value, args): boolean => isJSON(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a json string', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

@@ -29,10 +29,7 @@ export class ValidationUtils {
 
     if (messageString && Array.isArray(validationArguments.constraints)) {
       validationArguments.constraints.forEach((constraint, index) => {
-        messageString = messageString.replace(
-          new RegExp(`\\$constraint${index + 1}`, 'g'),
-          constraintToString(constraint)
-        );
+          throw new Error("STUB");
       });
     }
 

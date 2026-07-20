@@ -9,7 +9,7 @@ export const IS_ISRC = 'isISRC';
  * If given value is not a string, then it returns false.
  */
 export function isISRC(value: unknown): boolean {
-  return typeof value === 'string' && isISRCValidator(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,14 +17,5 @@ export function isISRC(value: unknown): boolean {
  * If given value is not a string, then it returns false.
  */
 export function IsISRC(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_ISRC,
-      validator: {
-        validate: (value, args): boolean => isISRC(value),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be an ISRC', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

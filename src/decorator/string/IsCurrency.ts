@@ -10,7 +10,7 @@ export const IS_CURRENCY = 'isCurrency';
  * If given value is not a string, then it returns false.
  */
 export function isCurrency(value: unknown, options?: ValidatorJS.IsCurrencyOptions): boolean {
-  return typeof value === 'string' && isCurrencyValidator(value, options);
+    throw new Error("STUB");
 }
 
 /**
@@ -21,15 +21,5 @@ export function IsCurrency(
   options?: ValidatorJS.IsCurrencyOptions,
   validationOptions?: ValidationOptions
 ): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_CURRENCY,
-      constraints: [options],
-      validator: {
-        validate: (value, args): boolean => isCurrency(value, args?.constraints[0]),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a currency', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

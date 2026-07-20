@@ -10,12 +10,7 @@ export const IS_RGB_COLOR = 'isRgbColor';
  * If given value is not a string, then it returns false.
  */
 export function isRgbColor(value: unknown, includePercentValues?: boolean): boolean {
-  return (
-    typeof value === 'string' &&
-    isRgbColorValidator(value, {
-      includePercentValues,
-    })
-  );
+    throw new Error("STUB");
 }
 
 /**
@@ -24,15 +19,5 @@ export function isRgbColor(value: unknown, includePercentValues?: boolean): bool
  * If given value is not a string, then it returns false.
  */
 export function IsRgbColor(includePercentValues?: boolean, validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_RGB_COLOR,
-      constraints: [includePercentValues],
-      validator: {
-        validate: (value, args): boolean => isRgbColor(value, args?.constraints[0]),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be RGB color', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

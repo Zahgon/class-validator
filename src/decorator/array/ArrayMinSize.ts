@@ -21,9 +21,9 @@ export function ArrayMinSize(min: number, validationOptions?: ValidationOptions)
       name: ARRAY_MIN_SIZE,
       constraints: [min],
       validator: {
-        validate: (value, args): boolean => arrayMinSize(value, args?.constraints[0]),
+        validate: (value, args): boolean => { throw new Error("STUB"); },
         defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must contain at least $constraint1 elements',
+          eachPrefix => { throw new Error("STUB"); },
           validationOptions
         ),
       },

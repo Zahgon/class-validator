@@ -10,7 +10,7 @@ export const IS_MAC_ADDRESS = 'isMacAddress';
  * If given value is not a string, then it returns false.
  */
 export function isMACAddress(value: unknown, options?: ValidatorJS.IsMACAddressOptions): boolean {
-  return typeof value === 'string' && isMacAddressValidator(value, options);
+    throw new Error("STUB");
 }
 
 /**
@@ -26,20 +26,5 @@ export function IsMACAddress(
   optionsOrValidationOptionsArg?: ValidatorJS.IsMACAddressOptions | ValidationOptions,
   validationOptionsArg?: ValidationOptions
 ): PropertyDecorator {
-  const options = !isValidationOptions(optionsOrValidationOptionsArg) ? optionsOrValidationOptionsArg : undefined;
-  const validationOptions = isValidationOptions(optionsOrValidationOptionsArg)
-    ? optionsOrValidationOptionsArg
-    : validationOptionsArg;
-
-  return ValidateBy(
-    {
-      name: IS_MAC_ADDRESS,
-      constraints: [options],
-      validator: {
-        validate: (value, args): boolean => isMACAddress(value, options),
-        defaultMessage: buildMessage(eachPrefix => eachPrefix + '$property must be a MAC Address', validationOptions),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

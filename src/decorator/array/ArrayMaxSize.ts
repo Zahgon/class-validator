@@ -21,9 +21,9 @@ export function ArrayMaxSize(max: number, validationOptions?: ValidationOptions)
       name: ARRAY_MAX_SIZE,
       constraints: [max],
       validator: {
-        validate: (value, args): boolean => arrayMaxSize(value, args?.constraints[0]),
+        validate: (value, args): boolean => { throw new Error("STUB"); },
         defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must contain no more than $constraint1 elements',
+          eachPrefix => { throw new Error("STUB"); },
           validationOptions
         ),
       },

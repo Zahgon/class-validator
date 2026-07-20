@@ -8,8 +8,7 @@ export const IS_FIREBASE_PUSH_ID = 'IsFirebasePushId';
  * If given value is not a Firebase Push Id, it returns false
  */
 export function isFirebasePushId(value: unknown): boolean {
-  const webSafeRegex = /^[a-zA-Z0-9_-]*$/;
-  return typeof value === 'string' && value.length === 20 && webSafeRegex.test(value);
+    throw new Error("STUB");
 }
 
 /**
@@ -17,17 +16,5 @@ export function isFirebasePushId(value: unknown): boolean {
  * If given value is not a Firebase Push Id, it returns false
  */
 export function IsFirebasePushId(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_FIREBASE_PUSH_ID,
-      validator: {
-        validate: (value, args): boolean => isFirebasePushId(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be a Firebase Push Id',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

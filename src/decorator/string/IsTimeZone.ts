@@ -8,18 +8,7 @@ export const IS_TIMEZONE = 'isTimeZone';
  * If the given value is not a valid IANA timezone, then it returns false.
  */
 export function isTimeZone(value: unknown): boolean {
-  try {
-    if (typeof value !== 'string') {
-      return false;
-    }
-
-    /** Specifying an invalid time-zone will raise a `RangeError: Invalid time zone specified` error. */
-    Intl.DateTimeFormat(undefined, { timeZone: value });
-
-    return true;
-  } catch (exception) {
-    return false;
-  }
+    throw new Error("STUB");
 }
 
 /**
@@ -27,17 +16,5 @@ export function isTimeZone(value: unknown): boolean {
  * If the given value is not a valid IANA timezone, then it returns false.
  */
 export function IsTimeZone(validationOptions?: ValidationOptions): PropertyDecorator {
-  return ValidateBy(
-    {
-      name: IS_TIMEZONE,
-      validator: {
-        validate: (value, args): boolean => isTimeZone(value),
-        defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must be a valid IANA time-zone',
-          validationOptions
-        ),
-      },
-    },
-    validationOptions
-  );
+    throw new Error("STUB");
 }

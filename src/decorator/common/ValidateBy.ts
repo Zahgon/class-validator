@@ -15,20 +15,12 @@ export function buildMessage(
   validationOptions?: ValidationOptions
 ): (validationArguments?: ValidationArguments) => string {
   return (validationArguments?: ValidationArguments): string => {
-    const eachPrefix = validationOptions && validationOptions.each ? 'each value in ' : '';
-    return impl(eachPrefix, validationArguments);
+      throw new Error("STUB");
   };
 }
 
 export function ValidateBy(options: ValidateByOptions, validationOptions?: ValidationOptions): PropertyDecorator {
   return function (object: object, propertyName: string): void {
-    registerDecorator({
-      name: options.name,
-      target: object.constructor,
-      propertyName: propertyName,
-      options: validationOptions,
-      constraints: options.constraints,
-      validator: options.validator,
-    });
+      throw new Error("STUB");
   };
 }

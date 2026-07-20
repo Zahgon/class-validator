@@ -22,9 +22,9 @@ export function Contains(seed: string, validationOptions?: ValidationOptions): P
       name: CONTAINS,
       constraints: [seed],
       validator: {
-        validate: (value, args): boolean => contains(value, args?.constraints[0]),
+        validate: (value, args): boolean => { throw new Error("STUB"); },
         defaultMessage: buildMessage(
-          eachPrefix => eachPrefix + '$property must contain a $constraint1 string',
+          eachPrefix => { throw new Error("STUB"); },
           validationOptions
         ),
       },
